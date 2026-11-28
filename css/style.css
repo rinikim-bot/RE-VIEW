@@ -350,3 +350,31 @@ h1[tabindex="-1"]:focus { outline: none; }
 .consent-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 .modal-actions { justify-content: flex-end; }
 .modal-actions .btn { min-height: 44px; }
+
+
+/* ---- 홈: 시청기록 파일 받는 방법 안내 (기기 탭 · 자세히 보기 · 자주 묻는 질문) ---- */
+.guide-tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: var(--r-md); width: fit-content; max-width: 100%; }
+.guide-tabs [role="tab"] { appearance: none; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 0 22px; border-radius: 10px; cursor: pointer; }
+.guide-tabs [role="tab"][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 520px) { .guide-tabs { width: 100%; } .guide-tabs [role="tab"] { flex: 1; padding: 0 12px; } }
+.guide-panel { display: grid; gap: 12px; }
+.guide-quick { font-size: 16px; gap: 8px; }
+.guide-quick li::marker { color: var(--accent); font-weight: 800; }
+.guide-more, .guide-q { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.guide-more > summary, .guide-q > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; font-weight: 700; cursor: pointer; list-style: none; }
+.guide-more > summary::-webkit-details-marker, .guide-q > summary::-webkit-details-marker { display: none; }
+.guide-more > summary::after, .guide-q > summary::after { content: '+'; color: var(--accent); font-size: 20px; font-weight: 700; line-height: 1; flex: none; }
+.guide-more[open] > summary::after, .guide-q[open] > summary::after { content: '\2212'; }
+.guide-steps { margin: 0; padding: 0 16px 16px; list-style: none; counter-reset: gs; display: grid; gap: 20px; font-size: 15px; color: var(--ink-2); }
+.guide-steps li { counter-increment: gs; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; row-gap: 4px; }
+.guide-steps li::before { content: counter(gs); grid-column: 1; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+.guide-steps li > * { grid-column: 2; }
+.guide-steps .gs-title { color: var(--ink); font-size: 16px; }
+.guide-fig { margin: 6px 0 0; display: grid; gap: 6px; }
+.guide-fig img { display: block; max-width: min(100%, 640px); height: auto; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
+.guide-fig.phone img { max-width: min(100%, 280px); }
+.guide-fig figcaption { font-size: 13px; color: var(--muted); max-width: 640px; }
+.guide-faq { display: grid; gap: 8px; }
+.guide-faq h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 0; }
+.guide-a { padding: 0 16px 16px; display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
+.guide-a p { margin: 0; }

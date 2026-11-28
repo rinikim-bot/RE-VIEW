@@ -12,6 +12,7 @@ import { exploreQuery, youtubeSearchUrl } from './explore.js';
 import { parseTakeoutZip } from './zip.js';
 import { makeShareCard, downloadBlob } from './sharecard.js';
 import { CHARACTER_DATA } from './characters-data.js';
+import { GUIDE } from './guide-data.js';
 
 // ---------- 상태 ----------
 const state = {
@@ -133,24 +134,85 @@ function viewHome() {
     </ol>
   </section>
 
-  <section class="grid-2">
-    <div class="card stack">
+  ${guideCardHtml()}
+
+  <section class="card stack">
+    <h2>이 서비스가 하지 않는 것</h2>
+    <p class="small">시청 습관을 좋고 나쁨으로 평가하지 않아요. 정치적 성향, 콘텐츠의 신뢰도나 정확성, 알고리즘 편향도 판정하지 않아요. 어떤 유형을 얼마나 봤는지, 시청이 몇몇 채널에 얼마나 몰려 있는지를 건수로 보여줄 뿐이에요.</p>
+    <p class="small muted">모든 비중은 시청기록 <b>건수</b> 기준이에요.</p>
+  </section>
+`;
+  document.getElementById('sampleBtn').addEventListener('click', startSample);
+  bindGuide();
+}
+
+// ---------- 시청기록 파일 받는 방법 (홈 하단 안내) ----------
+let guideTab = null; // 'computer' | 'mobile' (직접 바꾸면 그 선택을 기억)
+function defaultGuideTab() {
+  const ua = (navigator.userAgent || '');
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ? 'mobile' : 'computer';
+}
+function guideFigure(f) {
+  return `<figure class="guide-fig${/^mobile-/.test(f.file) ? ' phone' : ''}"><img src="asset/guide/${esc(f.file)}" alt="${esc(f.cap)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption>${esc(f.cap)}</figcaption></figure>`;
+}
+function guidePanel(id, active) {
+  const g = GUIDE[id];
+  return `<div class="guide-panel" role="tabpanel" id="guide-panel-${id}" aria-labelledby="guide-tab-${id}" ${active ? '' : 'hidden'}>
+    <ol class="guide guide-quick">${g.quick.map((q) => `<li>${q}</li>`).join('')}</ol>
+    <p class="small muted">${GUIDE.note}</p>
+    <details class="guide-more">
+      <summary>그림과 함께 자세히 보기</summary>
+      <ol class="guide-steps">${g.steps.map((st) => `<li><b class="gs-title">${st.title}</b><span class="gs-body">${st.body}</span>${(st.imgs || []).map(guideFigure).join('')}</li>`).join('')}</ol>
+    </details>
+  </div>`;
+}
+function guideCardHtml() {
+  if (!guideTab) guideTab = defaultGuideTab();
+  const ids = ['computer', 'mobile'];
+  return `
+  <section class="card stack guide-card" id="guideCard">
+    <div class="stack" style="gap:4px">
       <h2>시청기록 파일 받는 방법</h2>
-      <ol class="guide">
-        <li><a href="https://takeout.google.com/" target="_blank" rel="noopener">takeout.google.com</a>에 접속해 <b>모두 선택 해제</b>를 눌러요.</li>
-        <li><b>YouTube 및 YouTube Music</b>만 선택해요.</li>
-        <li><b>모든 YouTube 데이터 포함됨</b>을 눌러 <b>기록</b>만 남겨요.</li>
-        <li><b>여러 형식</b>에서 기록 형식을 <b>JSON</b>으로 바꿔요. (HTML도 읽을 수 있어요)</li>
-        <li>내보내기가 끝나면 받은 <b>zip 파일을 그대로</b> 올리면 돼요. 압축을 풀었다면 <b>시청 기록</b> 폴더의 <code>watch-history.json</code>을 올려도 돼요.</li>
-      </ol>
+      <p class="sub">${GUIDE.intro}</p>
     </div>
-    <div class="card stack">
-      <h2>이 서비스가 하지 않는 것</h2>
-      <p class="small">시청 습관을 좋고 나쁨으로 평가하지 않아요. 정치적 성향, 콘텐츠의 신뢰도나 정확성, 알고리즘 편향도 판정하지 않아요. 어떤 유형을 얼마나 봤는지, 시청이 몇몇 채널에 얼마나 몰려 있는지를 건수로 보여줄 뿐이에요.</p>
-      <p class="small muted">시청 시간은 Takeout 파일에 없어서 쓰지 않아요. 모든 비중은 시청기록 <b>건수</b> 기준이에요.</p>
+    <div class="guide-tabs" role="tablist" aria-label="기기 선택">
+      ${ids.map((id) => `<button type="button" role="tab" id="guide-tab-${id}" data-tab="${id}" aria-selected="${guideTab === id}" aria-controls="guide-panel-${id}" tabindex="${guideTab === id ? 0 : -1}">${GUIDE[id].label}</button>`).join('')}
+    </div>
+    ${ids.map((id) => guidePanel(id, guideTab === id)).join('')}
+    <div class="guide-faq">
+      <h3>자주 묻는 질문</h3>
+      ${GUIDE.faq.map((f) => `<details class="guide-q"><summary>${f.q}</summary><div class="guide-a">${f.a}${(f.imgs || []).map(guideFigure).join('')}</div></details>`).join('')}
     </div>
   </section>`;
-  document.getElementById('sampleBtn').addEventListener('click', startSample);
+}
+function bindGuide() {
+  const box = document.getElementById('guideCard');
+  if (!box) return;
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const select = (id, focus) => {
+    guideTab = id;
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    box.querySelectorAll('[role="tabpanel"]').forEach((p) => { p.hidden = p.id !== `guide-panel-${id}`; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t.dataset.tab, false));
+    t.addEventListener('keydown', (e) => {
+      const k = e.key;
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(k)) return;
+      e.preventDefault();
+      const next = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      select(tabs[next].dataset.tab, true);
+    });
+  });
+  // 사진을 못 불러오면 그 칸만 조용히 없앤다(깨진 이미지가 보이지 않게).
+  box.addEventListener('error', (e) => {
+    if (e.target && e.target.tagName === 'IMG') { const f = e.target.closest('figure'); if (f) f.remove(); }
+  }, true);
 }
 
 function startSample() {
@@ -371,7 +433,7 @@ async function handleFile(file) {
     if (!prep.records.length) throw new ParseError('광고와 중복을 빼고 나니 분석할 기록이 남지 않았어요.', '다른 기간의 시청기록 파일인지 확인해 주세요.');
     state.upload = { fileName: name, innerName, isSample: false, parsed, prepared: prep, range: dataRange(prep.records) };
     state.custom = { start: '', end: '' };
-    if (state.periodId === 'custom') state.periodId = DEFAULT_PERIOD;
+    state.periodId = DEFAULT_PERIOD;
   } catch (e) {
     state.upload = null;
     state.uploadError = e instanceof ParseError ? { message: e.message, hint: e.hint } : { message: '파일을 처리하는 중에 문제가 생겼어요.', hint: String(e.message || e) };
@@ -431,28 +493,24 @@ function renderUploadStatus() {
   </section>
   <section class="card stack">
     <h2>분석 기간</h2>
-    <p class="small muted">‘최근 N개월’은 파일 안의 가장 최근 시청 날짜(${ymd(range.max)})를 기준으로 계산해요.</p>
-    ${periodControls('up')}
+    <p>전체 기간으로 분석해요. 기간은 결과 화면에서 바꿀 수 있어요.</p>
     <p id="periodCount" class="small"></p>
     <div class="btn-row"><button class="btn primary" id="analyzeBtn" type="button">분석 시작</button></div>
   </section>`;
+  state.periodId = DEFAULT_PERIOD; // 업로드 화면은 항상 전체 기간으로 시작해요
   const update = () => {
     const p = currentPeriod();
     const el = document.getElementById('periodCount');
     const btn = document.getElementById('analyzeBtn');
-    if (!p) { el.innerHTML = '<span class="notice warn" style="display:block">시작일이 종료일보다 늦어요. 날짜를 다시 골라 주세요.</span>'; btn.disabled = true; return; }
     const cnt = filterByPeriod(u.prepared.records, p).length;
     const enough = hasEnoughSample(cnt);
     el.innerHTML = enough
-      ? `선택한 기간(${ymd(p.start)} ~ ${ymd(p.end)})의 시청기록 <b class="num">${n0(cnt)}건</b>을 분석해요.`
-      : cnt
-        ? `<span class="notice warn" style="display:block"><strong>분석할 기록이 부족해요.</strong> 선택한 기간(${ymd(p.start)} ~ ${ymd(p.end)})의 시청기록이 ${n0(cnt)}건이에요. 결과의 신뢰도를 위해 최소 ${n0(MIN_SAMPLE)}건이 필요해요. 기간을 넓혀 주세요.</span>`
-        : `<span class="notice warn" style="display:block">선택한 기간(${ymd(p.start)} ~ ${ymd(p.end)})에는 시청기록이 없어요. 기간을 넓혀 주세요.</span>`;
+      ? `전체 기간(${ymd(p.start)} ~ ${ymd(p.end)})의 시청기록 <b class="num">${n0(cnt)}건</b>을 분석해요.`
+      : `<span class="notice warn" style="display:block"><strong>분석할 기록이 부족해요.</strong> 전체 기간(${ymd(p.start)} ~ ${ymd(p.end)})의 시청기록이 ${n0(cnt)}건이에요. 결과의 신뢰도를 위해 최소 ${n0(MIN_SAMPLE)}건이 필요해요. 시청기록이 더 많은 파일로 다시 시도해 주세요.</span>`;
     btn.disabled = !enough || !!state.dbError;
   };
-  bindPeriod('up', update);
   update();
-  document.getElementById('analyzeBtn').addEventListener('click', () => { state.result = null; state.savedId = null; go('analyzing'); });
+  document.getElementById('analyzeBtn').addEventListener('click', () => { state.periodId = DEFAULT_PERIOD; state.result = null; state.savedId = null; go('analyzing'); });
 }
 
 // ======================================================
@@ -484,10 +542,19 @@ async function viewAnalyzing() {
   if (!period) { set('period', 'fail', '기간 오류'); return; }
   const inPeriod = filterByPeriod(state.upload.prepared.records, period);
   set('period', inPeriod.length ? 'done' : 'fail', `${period.label} · ${n0(inPeriod.length)}건`);
-  if (!inPeriod.length) { app.insertAdjacentHTML('beforeend', '<p class="notice warn">선택한 기간에 시청기록이 없어요. <a href="#upload">기간을 바꿔 주세요.</a></p>'); return; }
+  // 결과 화면에서 고른 기간 때문에 실패했다면 전체 기간으로 다시 분석할 수 있게 하고, 아니라면 다른 파일을 올리게 한다.
+  const failActions = state.periodId !== DEFAULT_PERIOD
+    ? '<button class="btn" id="retryAll" type="button">전체 기간으로 다시 분석</button><a class="btn" href="#home">메인으로</a>'
+    : '<a class="btn" href="#upload">다른 파일 올리기</a><a class="btn" href="#home">메인으로</a>';
+  const bindRetry = () => {
+    const b = document.getElementById('retryAll');
+    if (b) b.addEventListener('click', () => { state.periodId = DEFAULT_PERIOD; state.result = null; go('analyzing'); });
+  };
+  if (!inPeriod.length) { app.insertAdjacentHTML('beforeend', `<div class="notice warn" role="alert"><strong>선택한 기간에 시청기록이 없어요.</strong><div class="btn-row" style="margin-top:10px">${failActions}</div></div>`); bindRetry(); return; }
   if (!state.upload.isSample && !hasEnoughSample(inPeriod.length)) {
     set('period', 'fail', `${period.label} · ${n0(inPeriod.length)}건`);
-    app.insertAdjacentHTML('beforeend', `<div class="notice warn" role="alert"><strong>분석할 기록이 부족해요.</strong> 선택한 기간의 시청기록이 ${n0(inPeriod.length)}건이에요. 결과의 신뢰도를 위해 최소 ${n0(MIN_SAMPLE)}건이 필요해요.<div class="btn-row" style="margin-top:10px"><a class="btn" href="#upload">기간 바꾸기</a><a class="btn" href="#home">메인으로</a></div></div>`);
+    app.insertAdjacentHTML('beforeend', `<div class="notice warn" role="alert"><strong>분석할 기록이 부족해요.</strong> ${period.id === 'all' ? '전체 기간' : '선택한 기간'}의 시청기록이 ${n0(inPeriod.length)}건이에요. 결과의 신뢰도를 위해 최소 ${n0(MIN_SAMPLE)}건이 필요해요.<div class="btn-row" style="margin-top:10px">${failActions}</div></div>`);
+    bindRetry();
     return;
   }
 
@@ -556,7 +623,7 @@ function comparisonCard(cmp, pred) {
       <div class="vs-side real"><span class="tag">B · 실제 시청기록 속 나 (측정)</span>${real}</div>
     </div>
     <div class="stack" style="gap:8px"><span class="small muted" style="font-weight:700">C · 예상과 실제의 차이</span>${msg}</div>
-    ${cmp.status === 'mismatch' ? '<p class="small muted">예상과 다른 건 흔한 일이에요. 자기 인식이 틀렸다는 뜻이 아니라, 기억에 남는 시청과 실제로 쌓인 기록이 다를 수 있다는 뜻이에요.</p>' : ''}
+    ${cmp.status === 'mismatch' ? '<p class="small muted">기억에 남는 시청과 실제 기록은 다를 수 있어요.</p>' : ''}
   </section>`;
 }
 
@@ -608,7 +675,7 @@ function easyConcentrationCard(c, t, r) {
         <span class="small muted">전체 ${n0(r.total)}건 기준이에요. 채널 DB에 아직 없는 채널이라 분야를 정하지 못했어요.</span>
       </div>
     </div>
-    <p class="small muted">이 숫자는 몇몇 채널에 얼마나 몰려 있는지만 보여줘요. 좋고 나쁨이나 정보의 다양성·신뢰도를 판단하지 않아요. 계산 방법(채널 집중도 점수·상위 3개 채널 시청 비중)은 <a href="#detail">상세 분석</a>에서 볼 수 있어요.</p>
+    <p class="small muted">이 숫자는 몇몇 채널에 얼마나 몰려 있는지만 보여줘요. 계산 방법(채널 집중도 점수·상위 3개 채널 시청 비중)은 <a href="#detail">상세 분석</a>에서 볼 수 있어요.</p>
   </section>`;
 }
 
@@ -643,14 +710,15 @@ function shareCardData(r, sorted, pred) {
 
 function headlineHtml(h) {
   if (!h) return '';
-  return `${h.main ? `<p class="lead"><b>${esc(h.main)}</b></p>` : ''}<p class="lead">${h.sub.map(esc).join(' ')}</p>`;
+  // 아래 대표 유형 카드·유형별 비중과 겹치는 요약 문장(h.sub)은 그리지 않는다. 문장 계산(buildHeadline)은 그대로 둔다.
+  return h.main ? `<p class="lead"><b>${esc(h.main)}</b></p>` : '';
 }
 
 function viewResult() {
   const r = state.result;
   if (!r) { emptyResult(); return; }
   if (r.empty) {
-    app.innerHTML = `<section class="card empty"><h1 class="page-title" style="font-size:26px">이 기간에는 시청기록이 없어요</h1><p class="muted">기간을 넓혀 다시 분석해 주세요.</p><a class="btn primary" href="#upload">기간 바꾸기</a></section>`;
+    app.innerHTML = `<section class="card empty"><h1 class="page-title" style="font-size:26px">이 기간에는 시청기록이 없어요</h1><p class="muted">전체 기간으로 다시 분석해 주세요.</p><a class="btn primary" href="#upload">다시 분석하기</a></section>`;
     return;
   }
   const t = r.types; const c = r.concentration; const rep = t.representative;
@@ -724,7 +792,7 @@ function viewResult() {
           ${url ? `<a class="btn explore-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-explore="${x.id}" aria-label="유튜브에서 ${x.label} 탐색하기 (새 탭에서 열림)">유튜브에서 탐색하기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>` : ''}
         </li>`;
       }).join('')}</ul>
-      <p class="small muted">버튼을 누르면 새 탭에서 유튜브 검색 결과가 열려요. 검색 결과는 유튜브가 보여주는 것으로, 이 서비스가 특정 채널이나 영상을 골라 추천하지는 않아요. 적게 본 유형이 더 좋다는 뜻도 아니에요.</p>`
+      <p class="small muted">버튼을 누르면 새 탭에서 유튜브 검색 결과가 열려요.</p>`
       : '<p class="muted">분류된 기록이 부족해 제안할 유형이 없어요.</p>'}
   </section>
 
@@ -756,7 +824,6 @@ function viewResult() {
       <li>모든 비중은 <b>시청기록 건수</b> 기준이에요. Takeout 파일에는 시청 시간이 없어서, 1분짜리 영상과 1시간짜리 영상을 같은 1건으로 세요.</li>
       <li>콘텐츠 유형은 영상 제목이 아니라 <b>채널</b>로 정해요. 채널 DB에 등록된 채널만 분류되고, 나머지는 ‘아직 분류하지 못한 기록’으로 남아요.</li>
       <li>같은 영상을 다시 보면 각각 1건으로 세요. 같은 시각에 같은 영상이 두 번 기록된 경우만 중복으로 보고 뺐어요.</li>
-      <li>이 결과는 좋고 나쁨의 평가가 아니라, 시청 패턴을 스스로 돌아보기 위한 거울이에요.</li>
     </ul>
   </section>
 

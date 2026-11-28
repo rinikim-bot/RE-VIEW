@@ -83,7 +83,7 @@ export const PERIOD_OPTIONS = [
   { id: 'all', label: '전체 기간',   months: null },
   { id: 'custom', label: '직접 지정', months: null },
 ];
-export const DEFAULT_PERIOD = '6m';
+export const DEFAULT_PERIOD = 'all';
 
 export const STORAGE_KEYS = {
   prediction: 'infodiet.prediction.v1',
