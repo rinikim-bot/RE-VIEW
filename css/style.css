@@ -387,3 +387,11 @@ h1[tabindex="-1"]:focus { outline: none; }
 .tp-bar { display: block; width: 100%; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px 4px 0 0; min-height: 2px; }
 .tp-col.peak .tp-bar { background: var(--accent); border-color: var(--accent); }
 .tp-lab { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* ---- 홈: 분석하는 콘텐츠 유형 미리보기 (캐릭터 격자) ---- */
+.type-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.type-tile { background: var(--surface-2); border-radius: var(--r-md); border-bottom: 3px solid var(--tc); padding: 14px 10px 12px; display: grid; justify-items: center; gap: 2px; text-align: center; min-width: 0; word-break: keep-all; }
+.type-tile img { width: 100%; max-width: 112px; height: auto; aspect-ratio: 1; object-fit: contain; margin-bottom: 4px; }
+.type-tile b { font-size: 15px; letter-spacing: -0.02em; }
+.type-tile span { font-size: 12.5px; color: var(--muted); }

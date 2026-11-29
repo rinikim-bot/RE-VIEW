@@ -135,6 +135,16 @@ function viewHome() {
     </ol>
   </section>
 
+  <section class="card stack type-peek">
+    <div class="stack" style="gap:4px">
+      <h2>이런 유형으로 나눠서 봐요</h2>
+      <p class="sub">시청기록을 ${CONTENT_TYPES.length}가지 콘텐츠 유형으로 나눠서 보여줘요.</p>
+    </div>
+    <ul class="type-grid">
+      ${CONTENT_TYPES.map((t) => `<li class="type-tile" style="--tc:${t.color}"><img src="asset/characters/thumb/${t.id}.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><b>${t.persona}</b><span>${t.label}</span></li>`).join('')}
+    </ul>
+  </section>
+
   ${guideCardHtml()}
 
   <section class="card stack">

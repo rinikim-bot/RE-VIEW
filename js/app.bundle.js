@@ -1520,6 +1520,16 @@
     </ol>
   </section>
 
+  <section class="card stack type-peek">
+    <div class="stack" style="gap:4px">
+      <h2>\uC774\uB7F0 \uC720\uD615\uC73C\uB85C \uB098\uB220\uC11C \uBD10\uC694</h2>
+      <p class="sub">\uC2DC\uCCAD\uAE30\uB85D\uC744 ${CONTENT_TYPES.length}\uAC00\uC9C0 \uCF58\uD150\uCE20 \uC720\uD615\uC73C\uB85C \uB098\uB220\uC11C \uBCF4\uC5EC\uC918\uC694.</p>
+    </div>
+    <ul class="type-grid">
+      ${CONTENT_TYPES.map((t) => `<li class="type-tile" style="--tc:${t.color}"><img src="asset/characters/thumb/${t.id}.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><b>${t.persona}</b><span>${t.label}</span></li>`).join("")}
+    </ul>
+  </section>
+
   ${guideCardHtml()}
 
   <section class="card stack">
