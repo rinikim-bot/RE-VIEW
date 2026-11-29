@@ -43,7 +43,7 @@
     unclassified: "\uC544\uC9C1 \uCC44\uB110 \uC815\uBCF4\uAC00 \uBD80\uC871\uD574\uC11C \uCDE8\uD5A5\uC744 \uC815\uD558\uAE30 \uC5B4\uB824\uC6CC\uC694. \uCC44\uB110 DB\uC5D0 \uCC44\uB110\uC774 \uB354\uD574\uC9C0\uBA74 \uB354 \uC815\uD655\uD558\uAC8C \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
   };
   var PERSONA_COMMON = "\uAC00\uC7A5 \uB9CE\uC774 \uBCF8 \uCF58\uD150\uCE20\uB97C \uC911\uC2EC\uC73C\uB85C \uC5EC\uB7EC \uCDE8\uD5A5\uC744 \uD568\uAED8 \uC990\uAE30\uACE0 \uC788\uB124\uC694.";
-  var UNCLASSIFIED = { id: "unclassified", label: "\uC544\uC9C1 \uBD84\uB958\uD558\uC9C0 \uBABB\uD568", persona: "\uC774\uB984\uD45C \uC5C6\uB294 \uC11C\uB78D", color: "#b8c0cc" };
+  var UNCLASSIFIED = { id: "unclassified", label: "\uAE30\uD0C0", persona: "\uC774\uB984\uD45C \uC5C6\uB294 \uC11C\uB78D", color: "#b8c0cc" };
   var CHARACTER_IMG = Object.fromEntries(
     ["vlog", "entertain", "game", "beauty", "knowledge", "music", "sports", "news"].map((id) => [id, `./asset/characters/${id}.png`])
   );
@@ -1395,6 +1395,7 @@
   }
 
   // js/app.js
+  var HOME_TYPE_ORDER = ["entertain", "vlog", "sports", "knowledge", "music", "game", "beauty", "news"];
   var state = {
     db: null,
     index: null,
@@ -1526,7 +1527,7 @@
       <p class="sub">\uC2DC\uCCAD\uAE30\uB85D\uC744 ${CONTENT_TYPES.length}\uAC00\uC9C0 \uCF58\uD150\uCE20 \uC720\uD615\uC73C\uB85C \uB098\uB220\uC11C \uBCF4\uC5EC\uC918\uC694.</p>
     </div>
     <ul class="type-grid">
-      ${CONTENT_TYPES.map((t) => `<li class="type-tile" style="--tc:${t.color}"><img src="asset/characters/thumb/${t.id}.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><b>${t.persona}</b><span>${t.label}</span></li>`).join("")}
+      ${HOME_TYPE_ORDER.map((id) => TYPE_BY_ID[id]).map((t) => `<li class="type-tile" style="--tc:${t.color}"><img src="asset/characters/thumb/${t.id}.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><b>${t.persona}</b><span>${t.label}</span></li>`).join("")}
     </ul>
   </section>
 
@@ -1924,7 +1925,7 @@
       ${info.skippedNonWatch ? `<li><span class="info"></span><span>\uAC80\uC0C9 \uB4F1 \uC2DC\uCCAD\uC774 \uC544\uB2CC \uD56D\uBAA9 \xB7 \uC81C\uC678</span><span class="num">${n0(info.skippedNonWatch)}\uAC74</span></li>` : ""}
       ${info.missingTime ? `<li><span class="bad"></span><span>\uB0A0\uC9DC\uB97C \uC77D\uC9C0 \uBABB\uD55C \uD56D\uBAA9 \xB7 \uC81C\uC678</span><span class="num">${n0(info.missingTime)}\uAC74</span></li>` : ""}
       ${info.unknownTz ? `<li><span class="bad"></span><span>\uC2DC\uAC04\uB300\uB97C \uC54C \uC218 \uC5C6\uC5B4 UTC\uB85C \uCC98\uB9AC\uD55C \uD56D\uBAA9</span><span class="num">${n0(info.unknownTz)}\uAC74</span></li>` : ""}
-      <li><span class="info"></span><span>\uCC44\uB110 \uC815\uBCF4\uAC00 \uC5C6\uB294 \uAE30\uB85D(\uC0AD\uC81C\xB7\uBE44\uACF5\uAC1C \uC601\uC0C1 \uB4F1) \xB7 \uBD84\uC57C\uB294 \u2018\uC544\uC9C1 \uBD84\uB958\uD558\uC9C0 \uBABB\uD568\u2019, \uC9D1\uC911\uB3C4 \uACC4\uC0B0\uC5D0\uC11C\uB294 \uC81C\uC678</span><span class="num">${n0(noChannel)}\uAC74</span></li>
+      <li><span class="info"></span><span>\uCC44\uB110 \uC815\uBCF4\uAC00 \uC5C6\uB294 \uAE30\uB85D(\uC0AD\uC81C\xB7\uBE44\uACF5\uAC1C \uC601\uC0C1 \uB4F1) \xB7 \uBD84\uC57C\uB294 \u2018\uAE30\uD0C0\u2019, \uC9D1\uC911\uB3C4 \uACC4\uC0B0\uC5D0\uC11C\uB294 \uC81C\uC678</span><span class="num">${n0(noChannel)}\uAC74</span></li>
       <li><span class="ok"></span><span>\uBD84\uC11D \uAC00\uB2A5\uD55C \uAE30\uB85D \xB7 ${ymd(range.min)} ~ ${ymd(range.max)}</span><span class="num"><b>${n0(prepared.records.length)}\uAC74</b></span></li>
     </ul>
   </section>
@@ -2018,7 +2019,7 @@
     set("classify", "run");
     await frame();
     const result = analyze(state.upload.prepared.records, period, state.index, activePrediction());
-    set("classify", "done", `\uBD84\uB958 ${n0(result.types.classifiedCount)}\uAC74 \xB7 \uBD84\uB958\uD558\uC9C0 \uBABB\uD568 ${n0(result.types.unclassifiedCount)}\uAC74`);
+    set("classify", "done", `\uBD84\uB958 ${n0(result.types.classifiedCount)}\uAC74 \xB7 \uAE30\uD0C0 ${n0(result.types.unclassifiedCount)}\uAC74`);
     set("concentration", "run");
     await frame();
     set("concentration", "done", `\uCC44\uB110 ${n0(result.concentration.channelCount)}\uAC1C \xB7 \uC9D1\uC911\uB3C4 \uC810\uC218 ${n0(Math.round(result.concentration.hhi))}`);
@@ -2205,7 +2206,7 @@
     ${headlineHtml(headline)}
   </header>
 
-  ${t.lowClassification ? `<p class="notice warn">\uC2DC\uCCAD\uAE30\uB85D\uC758 <b>${p1(t.unclassifiedPct)}%</b>\uAC00 \uC544\uC9C1 \uCC44\uB110 DB\uC5D0 \uC5C6\uB294 \uCC44\uB110\uC774\uB77C \u2018\uC544\uC9C1 \uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uAE30\uB85D\u2019\uC73C\uB85C \uB0A8\uC558\uC5B4\uC694. \uBD84\uC11D\uC5D0 \uD55C\uACC4\uAC00 \uC788\uC5B4\uC694. \uAC00\uC7A5 \uB9CE\uC774 \uBCF8 \uBD84\uC57C\uB294 \uBD84\uB958\uB41C \uAE30\uB85D\uB9CC\uC73C\uB85C \uC815\uD588\uAE30 \uB54C\uBB38\uC5D0 \uC2E4\uC81C\uC640 \uCC28\uC774\uAC00 \uD074 \uC218 \uC788\uC5B4\uC694. \uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uCC44\uB110 \uBAA9\uB85D\uC740 <a href="#detail">\uC0C1\uC138 \uBD84\uC11D</a>\uC5D0\uC11C \uBCFC \uC218 \uC788\uC5B4\uC694.</p>` : ""}
+  ${t.lowClassification ? `<p class="notice warn">\uC2DC\uCCAD\uAE30\uB85D\uC758 <b>${p1(t.unclassifiedPct)}%</b>\uAC00 \uC544\uC9C1 \uCC44\uB110 DB\uC5D0 \uC5C6\uB294 \uCC44\uB110\uC774\uB77C \u2018\uAE30\uD0C0\u2019\uB85C \uB0A8\uC558\uC5B4\uC694. \uBD84\uC11D\uC5D0 \uD55C\uACC4\uAC00 \uC788\uC5B4\uC694. \uAC00\uC7A5 \uB9CE\uC774 \uBCF8 \uBD84\uC57C\uB294 \uBD84\uB958\uB41C \uAE30\uB85D\uB9CC\uC73C\uB85C \uC815\uD588\uAE30 \uB54C\uBB38\uC5D0 \uC2E4\uC81C\uC640 \uCC28\uC774\uAC00 \uD074 \uC218 \uC788\uC5B4\uC694. \uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uCC44\uB110 \uBAA9\uB85D\uC740 <a href="#detail">\uC0C1\uC138 \uBD84\uC11D</a>\uC5D0\uC11C \uBCFC \uC218 \uC788\uC5B4\uC694.</p>` : ""}
 
   <section class="grid-2 result-top">
     <div class="result-col">
@@ -2231,6 +2232,7 @@
       </div>`}
     ${topChannelsCard(r.top5, c)}
     </div>
+    <div class="label-col">
     <div class="label-card" aria-label="\uCF58\uD150\uCE20 \uC720\uD615\uBCC4 \uBE44\uC911">
       ${state.upload.isSample ? '<div class="example-tag">\uC608\uC2DC \uB370\uC774\uD130</div>' : ""}
       <div class="label-title">\uB0B4\uAC00 \uBCF4\uB294 \uCF58\uD150\uCE20 \uAD6C\uC131</div>
@@ -2238,6 +2240,8 @@
       <div class="label-head"><span>\uCF58\uD150\uCE20 \uC720\uD615</span><span>\uAC74\uC218 \xB7 \uBE44\uC911</span></div>
       ${shown.map((x) => `<div class="label-row ${rep && t.tiedTopIds.includes(x.id) ? "top" : ""}">${dot(x.color)}<span class="name">${x.label}</span><span class="cnt num">${n0(x.count)}\uAC74</span><span class="pct num">${p1(x.pct)}%</span><span class="bar"><i style="width:${x.pct}%;background:${x.color}"></i></span></div>`).join("")}
       <div class="label-foot">\uBE44\uC911 = \uC720\uD615\uBCC4 \uAC74\uC218 \xF7 \uC804\uCCB4 ${n0(r.total)}\uAC74 \xD7 100 \xB7 \uD569\uACC4 ${p1(sumPct)}% (\uD45C\uC2DC\uAC12\uC740 \uBC18\uC62C\uB9BC)${zeroCount ? `<br>\uBCF8 \uAE30\uB85D\uC774 \uC5C6\uB294 \uC720\uD615 ${zeroCount}\uAC1C` : ""}</div>
+    </div>
+    <img class="label-card-art" src="asset/images/characters-group.webp" alt="" width="1000" height="288" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -2287,7 +2291,7 @@
     <h2>\uC774 \uACB0\uACFC\uB97C \uC77D\uB294 \uBC29\uBC95</h2>
     <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">
       <li>\uBAA8\uB4E0 \uBE44\uC911\uC740 <b>\uC2DC\uCCAD\uAE30\uB85D \uAC74\uC218</b> \uAE30\uC900\uC774\uC5D0\uC694. Takeout \uD30C\uC77C\uC5D0\uB294 \uC2DC\uCCAD \uC2DC\uAC04\uC774 \uC5C6\uC5B4\uC11C, 1\uBD84\uC9DC\uB9AC \uC601\uC0C1\uACFC 1\uC2DC\uAC04\uC9DC\uB9AC \uC601\uC0C1\uC744 \uAC19\uC740 1\uAC74\uC73C\uB85C \uC138\uC694.</li>
-      <li>\uCF58\uD150\uCE20 \uC720\uD615\uC740 \uC601\uC0C1 \uC81C\uBAA9\uC774 \uC544\uB2C8\uB77C <b>\uCC44\uB110</b>\uB85C \uC815\uD574\uC694. \uCC44\uB110 DB\uC5D0 \uB4F1\uB85D\uB41C \uCC44\uB110\uB9CC \uBD84\uB958\uB418\uACE0, \uB098\uBA38\uC9C0\uB294 \u2018\uC544\uC9C1 \uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uAE30\uB85D\u2019\uC73C\uB85C \uB0A8\uC544\uC694.</li>
+      <li>\uCF58\uD150\uCE20 \uC720\uD615\uC740 \uC601\uC0C1 \uC81C\uBAA9\uC774 \uC544\uB2C8\uB77C <b>\uCC44\uB110</b>\uB85C \uC815\uD574\uC694. \uCC44\uB110 DB\uC5D0 \uB4F1\uB85D\uB41C \uCC44\uB110\uB9CC \uBD84\uB958\uB418\uACE0, \uB098\uBA38\uC9C0\uB294 \u2018\uAE30\uD0C0\u2019\uB85C \uB0A8\uC544\uC694.</li>
       <li>\uAC19\uC740 \uC601\uC0C1\uC744 \uB2E4\uC2DC \uBCF4\uBA74 \uAC01\uAC01 1\uAC74\uC73C\uB85C \uC138\uC694. \uAC19\uC740 \uC2DC\uAC01\uC5D0 \uAC19\uC740 \uC601\uC0C1\uC774 \uB450 \uBC88 \uAE30\uB85D\uB41C \uACBD\uC6B0\uB9CC \uC911\uBCF5\uC73C\uB85C \uBCF4\uACE0 \uBE90\uC5B4\uC694.</li>
     </ul>
   </section>
@@ -2426,7 +2430,7 @@
   </section>
 
   <section class="card stack">
-    <h2>\uC544\uC9C1 \uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uCC44\uB110 <span class="pill">${n0(r.unclassifiedChannels.length)}\uAC1C</span></h2>
+    <h2>\uAE30\uD0C0\uB85C \uB0A8\uC740 \uCC44\uB110 <span class="pill">${n0(r.unclassifiedChannels.length)}\uAC1C</span></h2>
 <p class="small">\uD300\uC5D0\uC11C \uCC44\uB110 DB(<code>data/channel-types.json</code>)\uB97C \uCC44\uC6B8 \uC218 \uC788\uB3C4\uB85D CSV\uB85C \uC815\uB9AC\uD588\uC5B4\uC694. \uBCF5\uC0AC\uD55C \uB0B4\uC6A9\uC744 \uD300\uC758 <b>\uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uCC44\uB110 \uBD84\uB958 \uB3C4\uAD6C</b>(<code>tools/classify.html</code>)\uC5D0 \uBD99\uC5EC \uB123\uC73C\uBA74 \uD55C \uBC88\uC5D0 \uBD84\uB958\uD558\uACE0 \uAC80\uC218\uD560 \uC218 \uC788\uC5B4\uC694. <code>sample_titles</code>\uC5D0\uB294 \uD310\uB2E8\uC744 \uB3D5\uAE30 \uC704\uD574 \uADF8 \uCC44\uB110\uC5D0\uC11C \uB0B4\uAC00 \uBCF8 \uC601\uC0C1 \uC81C\uBAA9\uC774 \uCD5C\uB300 3\uAC1C \uB4E4\uC5B4\uAC00\uC694. \uC774 \uB0B4\uC6A9\uC740 \uBC84\uD2BC\uC744 \uB20C\uB7EC \uBCF5\uC0AC\uD560 \uB54C\uB9CC \uC4F0\uC774\uACE0, \uC0AC\uC774\uD2B8\uAC00 \uC5B4\uB514\uB85C \uBCF4\uB0B4\uC9C0 \uC54A\uC544\uC694.</p>
     <textarea class="copybox" id="csvBox" readonly aria-label="\uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uCC44\uB110 CSV">${esc(csv)}</textarea>
     <div class="btn-row"><button class="btn small" id="copyCsv" type="button">CSV \uBCF5\uC0AC</button></div>

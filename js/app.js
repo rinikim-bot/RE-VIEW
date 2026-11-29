@@ -1,5 +1,8 @@
 // 화면(UI) 담당. 계산은 analyzer.js, 파일 해석은 parser.js가 맡는다.
 import { CONTENT_TYPES, UNCLASSIFIED, TYPE_BY_ID, TYPE_NOUN, PERSONA_DESC, PERSONA_COMMON, HHI_LEVELS, PERIOD_OPTIONS, DEFAULT_PERIOD, STORAGE_KEYS, MIN_SAMPLE, CHARACTER_IMG } from './config.js';
+
+// 홈 화면 '이런 유형으로 나눠서 봐요'에 보여 주는 순서
+const HOME_TYPE_ORDER = ['entertain', 'vlog', 'sports', 'knowledge', 'music', 'game', 'beauty', 'news'];
 import { detectAndParse, ParseError } from './parser.js';
 import {
   buildChannelIndex, prepareRecords, dataRange, resolvePeriod, filterByPeriod, analyze,
@@ -141,7 +144,7 @@ function viewHome() {
       <p class="sub">시청기록을 ${CONTENT_TYPES.length}가지 콘텐츠 유형으로 나눠서 보여줘요.</p>
     </div>
     <ul class="type-grid">
-      ${CONTENT_TYPES.map((t) => `<li class="type-tile" style="--tc:${t.color}"><img src="asset/characters/thumb/${t.id}.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><b>${t.persona}</b><span>${t.label}</span></li>`).join('')}
+      ${HOME_TYPE_ORDER.map((id) => TYPE_BY_ID[id]).map((t) => `<li class="type-tile" style="--tc:${t.color}"><img src="asset/characters/thumb/${t.id}.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><b>${t.persona}</b><span>${t.label}</span></li>`).join('')}
     </ul>
   </section>
 
@@ -498,7 +501,7 @@ function renderUploadStatus() {
       ${info.skippedNonWatch ? `<li><span class="info"></span><span>검색 등 시청이 아닌 항목 · 제외</span><span class="num">${n0(info.skippedNonWatch)}건</span></li>` : ''}
       ${info.missingTime ? `<li><span class="bad"></span><span>날짜를 읽지 못한 항목 · 제외</span><span class="num">${n0(info.missingTime)}건</span></li>` : ''}
       ${info.unknownTz ? `<li><span class="bad"></span><span>시간대를 알 수 없어 UTC로 처리한 항목</span><span class="num">${n0(info.unknownTz)}건</span></li>` : ''}
-      <li><span class="info"></span><span>채널 정보가 없는 기록(삭제·비공개 영상 등) · 분야는 ‘아직 분류하지 못함’, 집중도 계산에서는 제외</span><span class="num">${n0(noChannel)}건</span></li>
+      <li><span class="info"></span><span>채널 정보가 없는 기록(삭제·비공개 영상 등) · 분야는 ‘기타’, 집중도 계산에서는 제외</span><span class="num">${n0(noChannel)}건</span></li>
       <li><span class="ok"></span><span>분석 가능한 기록 · ${ymd(range.min)} ~ ${ymd(range.max)}</span><span class="num"><b>${n0(prepared.records.length)}건</b></span></li>
     </ul>
   </section>
@@ -574,7 +577,7 @@ async function viewAnalyzing() {
 
   set('classify', 'run'); await frame();
   const result = analyze(state.upload.prepared.records, period, state.index, activePrediction());
-  set('classify', 'done', `분류 ${n0(result.types.classifiedCount)}건 · 분류하지 못함 ${n0(result.types.unclassifiedCount)}건`);
+  set('classify', 'done', `분류 ${n0(result.types.classifiedCount)}건 · 기타 ${n0(result.types.unclassifiedCount)}건`);
 
   set('concentration', 'run'); await frame();
   set('concentration', 'done', `채널 ${n0(result.concentration.channelCount)}개 · 집중도 점수 ${n0(Math.round(result.concentration.hhi))}`);
@@ -774,7 +777,7 @@ function viewResult() {
     ${headlineHtml(headline)}
   </header>
 
-  ${t.lowClassification ? `<p class="notice warn">시청기록의 <b>${p1(t.unclassifiedPct)}%</b>가 아직 채널 DB에 없는 채널이라 ‘아직 분류하지 못한 기록’으로 남았어요. 분석에 한계가 있어요. 가장 많이 본 분야는 분류된 기록만으로 정했기 때문에 실제와 차이가 클 수 있어요. 분류하지 못한 채널 목록은 <a href="#detail">상세 분석</a>에서 볼 수 있어요.</p>` : ''}
+  ${t.lowClassification ? `<p class="notice warn">시청기록의 <b>${p1(t.unclassifiedPct)}%</b>가 아직 채널 DB에 없는 채널이라 ‘기타’로 남았어요. 분석에 한계가 있어요. 가장 많이 본 분야는 분류된 기록만으로 정했기 때문에 실제와 차이가 클 수 있어요. 분류하지 못한 채널 목록은 <a href="#detail">상세 분석</a>에서 볼 수 있어요.</p>` : ''}
 
   <section class="grid-2 result-top">
     <div class="result-col">
@@ -801,6 +804,7 @@ function viewResult() {
       </div>`}
     ${topChannelsCard(r.top5, c)}
     </div>
+    <div class="label-col">
     <div class="label-card" aria-label="콘텐츠 유형별 비중">
       ${state.upload.isSample ? '<div class="example-tag">예시 데이터</div>' : ''}
       <div class="label-title">내가 보는 콘텐츠 구성</div>
@@ -808,6 +812,8 @@ function viewResult() {
       <div class="label-head"><span>콘텐츠 유형</span><span>건수 · 비중</span></div>
       ${shown.map((x) => `<div class="label-row ${rep && t.tiedTopIds.includes(x.id) ? 'top' : ''}">${dot(x.color)}<span class="name">${x.label}</span><span class="cnt num">${n0(x.count)}건</span><span class="pct num">${p1(x.pct)}%</span><span class="bar"><i style="width:${x.pct}%;background:${x.color}"></i></span></div>`).join('')}
       <div class="label-foot">비중 = 유형별 건수 ÷ 전체 ${n0(r.total)}건 × 100 · 합계 ${p1(sumPct)}% (표시값은 반올림)${zeroCount ? `<br>본 기록이 없는 유형 ${zeroCount}개` : ''}</div>
+    </div>
+    <img class="label-card-art" src="asset/images/characters-group.webp" alt="" width="1000" height="288" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -858,7 +864,7 @@ function viewResult() {
     <h2>이 결과를 읽는 방법</h2>
     <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">
       <li>모든 비중은 <b>시청기록 건수</b> 기준이에요. Takeout 파일에는 시청 시간이 없어서, 1분짜리 영상과 1시간짜리 영상을 같은 1건으로 세요.</li>
-      <li>콘텐츠 유형은 영상 제목이 아니라 <b>채널</b>로 정해요. 채널 DB에 등록된 채널만 분류되고, 나머지는 ‘아직 분류하지 못한 기록’으로 남아요.</li>
+      <li>콘텐츠 유형은 영상 제목이 아니라 <b>채널</b>로 정해요. 채널 DB에 등록된 채널만 분류되고, 나머지는 ‘기타’로 남아요.</li>
       <li>같은 영상을 다시 보면 각각 1건으로 세요. 같은 시각에 같은 영상이 두 번 기록된 경우만 중복으로 보고 뺐어요.</li>
     </ul>
   </section>
@@ -989,7 +995,7 @@ function viewDetail() {
   </section>
 
   <section class="card stack">
-    <h2>아직 분류하지 못한 채널 <span class="pill">${n0(r.unclassifiedChannels.length)}개</span></h2>
+    <h2>기타로 남은 채널 <span class="pill">${n0(r.unclassifiedChannels.length)}개</span></h2>
 <p class="small">팀에서 채널 DB(<code>data/channel-types.json</code>)를 채울 수 있도록 CSV로 정리했어요. 복사한 내용을 팀의 <b>분류하지 못한 채널 분류 도구</b>(<code>tools/classify.html</code>)에 붙여 넣으면 한 번에 분류하고 검수할 수 있어요. <code>sample_titles</code>에는 판단을 돕기 위해 그 채널에서 내가 본 영상 제목이 최대 3개 들어가요. 이 내용은 버튼을 눌러 복사할 때만 쓰이고, 사이트가 어디로 보내지 않아요.</p>
     <textarea class="copybox" id="csvBox" readonly aria-label="분류하지 못한 채널 CSV">${esc(csv)}</textarea>
     <div class="btn-row"><button class="btn small" id="copyCsv" type="button">CSV 복사</button></div>

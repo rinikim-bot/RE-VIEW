@@ -47,7 +47,7 @@ export const PERSONA_DESC = {
 // 설명 뒤에 공통으로 붙는 한 줄 (대표 유형이 있을 때만)
 export const PERSONA_COMMON = '가장 많이 본 콘텐츠를 중심으로 여러 취향을 함께 즐기고 있네요.';
 
-export const UNCLASSIFIED = { id: 'unclassified', label: '아직 분류하지 못함', persona: '이름표 없는 서랍', color: '#b8c0cc' };
+export const UNCLASSIFIED = { id: 'unclassified', label: '기타', persona: '이름표 없는 서랍', color: '#b8c0cc' };
 
 // 대표 유형 카드에 띄우는 캐릭터 그림 (asset/characters). 미분류(이름표 없는 서랍)는 그림 없음.
 export const CHARACTER_IMG = Object.fromEntries(

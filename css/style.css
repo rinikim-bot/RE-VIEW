@@ -170,6 +170,9 @@ header.stack { padding-block: 8px 8px; }
 .label-card .label-title { font-weight: 800; font-size: 20px; letter-spacing: -0.03em; }
 .label-card .label-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; padding-bottom: 8px; }
 .label-card .label-head { display: none; }
+/* 결과 화면: 콘텐츠 구성 카드 밖, 아래 빈 곳에 캐릭터 그림 */
+.result-top > .label-col { align-self: stretch; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.label-card-art { display: block; width: 100%; max-width: 520px; height: auto; margin: auto auto 0; }
 .label-row {
   display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; grid-template-areas: "dot name cnt pct" "bar bar bar bar";
   column-gap: 8px; row-gap: 6px; align-items: center; padding-block: 7px;
