@@ -1224,7 +1224,7 @@
       label: "\uCEF4\uD4E8\uD130",
       quick: [
         '<a href="https://takeout.google.com/" target="_blank" rel="noopener">takeout.google.com</a>\uC5D0\uC11C <b>YouTube \uBC0F YouTube Music</b>\uB9CC \uC120\uD0DD\uD574\uC694.',
-        "\uADF8\uC911 <b>\uAE30\uB85D</b>\uB9CC \uB0A8\uAE30\uACE0, \uD615\uC2DD\uC740 <b>JSON</b>\uC73C\uB85C \uBC14\uAFD4\uC694.",
+        "<b>\uC2DC\uCCAD \uAE30\uB85D</b>\uB9CC \uB0A8\uAE30\uACE0, \uB098\uBA38\uC9C0 \uD56D\uBAA9\uC740 \uC81C\uC678\uD574\uC694.",
         "<b>\uB0B4\uBCF4\uB0B4\uAE30 \uC0DD\uC131</b>\uC744 \uB204\uB974\uACE0, \uAD6C\uAE00\uC774 \uBCF4\uB0B4\uB294 \uC774\uBA54\uC77C\uC744 \uAE30\uB2E4\uB824\uC694.",
         "\uBA54\uC77C \uC18D \uBC84\uD2BC\uC73C\uB85C zip \uD30C\uC77C\uC744 \uBC1B\uC544, \uD480\uC9C0 \uB9D0\uACE0 \uADF8\uB300\uB85C \uC62C\uB824\uC694."
       ],
@@ -1241,7 +1241,7 @@
         },
         { title: "\uBAA8\uB4E0 YouTube \uB370\uC774\uD130 \uD3EC\uD568\uB428 \uB204\uB974\uAE30", body: "\uAC19\uC740 \uCE78\uC5D0 \uC788\uB294 <b>\uBAA8\uB4E0 YouTube \uB370\uC774\uD130 \uD3EC\uD568\uB428</b> \uBC84\uD2BC\uC744 \uB20C\uB7EC\uC694. \uC120\uD0DD\uD560 \uC218 \uC788\uB294 \uBAA9\uB85D\uC774 \uC5F4\uB824\uC694." },
         { title: "\uAE30\uB85D\uB9CC \uCCB4\uD06C\uD558\uAE30", body: "\uC5F4\uB9B0 \uBAA9\uB85D\uC5D0\uC11C <b>\uAE30\uB85D</b>\uB9CC \uCCB4\uD06C\uD558\uACE0 \uB098\uBA38\uC9C0\uB294 \uCCB4\uD06C\uB97C \uD480\uC5B4\uC694. \uC2DC\uCCAD\uAE30\uB85D \uD30C\uC77C\uB9CC \uC788\uC73C\uBA74 \uB3FC\uC11C, \uC774\uB807\uAC8C \uD558\uBA74 \uD30C\uC77C\uB3C4 \uC791\uC544\uC838\uC694. \uC120\uD0DD\uC744 \uB9C8\uCE58\uBA74 \uCC3D\uC744 \uB2EB\uB294 \uBC84\uD2BC\uC744 \uB20C\uB7EC\uC694. (\uD654\uBA74\uC5D0 \uB530\uB77C \uAE00\uC790\uAC00 \uC870\uAE08 \uB2E4\uB97C \uC218 \uC788\uC5B4\uC694.)" },
-        { title: "\uAE30\uB85D \uD615\uC2DD\uC744 JSON\uC73C\uB85C \uBC14\uAFB8\uAE30", body: "<b>\uC5EC\uB7EC \uD615\uC2DD</b>\uC744 \uB20C\uB7EC \uAE30\uB85D\uC758 \uD615\uC2DD\uC744 <b>JSON</b>\uC73C\uB85C \uBC14\uAFD4\uC694. HTML\uB85C \uBC1B\uC558\uC5B4\uB3C4 \uC774 \uC0AC\uC774\uD2B8\uC5D0 \uC62C\uB9B4 \uC218 \uC788\uC5B4\uC694." },
+        { title: "\uD30C\uC77C \uD615\uC2DD\uC740 \uADF8\uB300\uB85C \uB450\uAE30", body: "<b>\uC5EC\uB7EC \uD615\uC2DD</b>\uC740 \uAC74\uB4DC\uB9AC\uC9C0 \uC54A\uC544\uB3C4 \uB3FC\uC694. JSON\uC73C\uB85C \uBC1B\uB4E0 HTML\uB85C \uBC1B\uB4E0 \uC774 \uC0AC\uC774\uD2B8\uC5D0 \uC62C\uB9B4 \uC218 \uC788\uC5B4\uC694." },
         {
           title: "\uB2E4\uC74C \uB2E8\uACC4",
           body: "\uC544\uB798\uCABD\uC758 <b>\uB2E4\uC74C \uB2E8\uACC4</b>\uB97C \uB20C\uB7EC\uC694.",
@@ -1276,7 +1276,7 @@
       label: "\uD734\uB300\uD3F0",
       quick: [
         '<a href="https://takeout.google.com/" target="_blank" rel="noopener">takeout.google.com</a>\uC5D0\uC11C <b>YouTube \uBC0F YouTube Music</b>\uB9CC \uC120\uD0DD\uD574\uC694.',
-        "\uADF8\uC911 <b>\uAE30\uB85D</b>\uB9CC \uB0A8\uAE30\uACE0, \uD615\uC2DD\uC740 <b>JSON</b>\uC73C\uB85C \uBC14\uAFD4\uC694.",
+        "<b>\uC2DC\uCCAD \uAE30\uB85D</b>\uB9CC \uB0A8\uAE30\uACE0, \uB098\uBA38\uC9C0 \uD56D\uBAA9\uC740 \uC81C\uC678\uD574\uC694.",
         "<b>\uB0B4\uBCF4\uB0B4\uAE30 \uC0DD\uC131</b>\uC744 \uB204\uB974\uACE0, \uAD6C\uAE00\uC774 \uBCF4\uB0B4\uB294 \uC774\uBA54\uC77C\uC744 \uAE30\uB2E4\uB824\uC694.",
         "\uBA54\uC77C \uC18D \uBC84\uD2BC\uC73C\uB85C zip \uD30C\uC77C\uC744 \uBC1B\uC544, \uD480\uC9C0 \uB9D0\uACE0 \uADF8\uB300\uB85C \uC62C\uB824\uC694."
       ],
@@ -1293,7 +1293,7 @@
         },
         { title: "\uBAA8\uB4E0 YouTube \uB370\uC774\uD130 \uD3EC\uD568\uB428 \uB204\uB974\uAE30", body: "\uAC19\uC740 \uCE78\uC5D0 \uC788\uB294 <b>\uBAA8\uB4E0 YouTube \uB370\uC774\uD130 \uD3EC\uD568\uB428</b> \uBC84\uD2BC\uC744 \uB20C\uB7EC\uC694. \uC120\uD0DD\uD560 \uC218 \uC788\uB294 \uBAA9\uB85D\uC774 \uC5F4\uB824\uC694." },
         { title: "\uAE30\uB85D\uB9CC \uCCB4\uD06C\uD558\uAE30", body: "\uC5F4\uB9B0 \uBAA9\uB85D\uC5D0\uC11C <b>\uAE30\uB85D</b>\uB9CC \uCCB4\uD06C\uD558\uACE0 \uB098\uBA38\uC9C0\uB294 \uCCB4\uD06C\uB97C \uD480\uC5B4\uC694. \uC120\uD0DD\uC744 \uB9C8\uCE58\uBA74 \uCC3D\uC744 \uB2EB\uB294 \uBC84\uD2BC\uC744 \uB20C\uB7EC\uC694. (\uD654\uBA74\uC5D0 \uB530\uB77C \uAE00\uC790\uAC00 \uC870\uAE08 \uB2E4\uB97C \uC218 \uC788\uC5B4\uC694.)" },
-        { title: "\uAE30\uB85D \uD615\uC2DD\uC744 JSON\uC73C\uB85C \uBC14\uAFB8\uAE30", body: "<b>\uC5EC\uB7EC \uD615\uC2DD</b>\uC744 \uB20C\uB7EC \uAE30\uB85D\uC758 \uD615\uC2DD\uC744 <b>JSON</b>\uC73C\uB85C \uBC14\uAFD4\uC694. HTML\uB85C \uBC1B\uC558\uC5B4\uB3C4 \uC774 \uC0AC\uC774\uD2B8\uC5D0 \uC62C\uB9B4 \uC218 \uC788\uC5B4\uC694." },
+        { title: "\uD30C\uC77C \uD615\uC2DD\uC740 \uADF8\uB300\uB85C \uB450\uAE30", body: "<b>\uC5EC\uB7EC \uD615\uC2DD</b>\uC740 \uAC74\uB4DC\uB9AC\uC9C0 \uC54A\uC544\uB3C4 \uB3FC\uC694. JSON\uC73C\uB85C \uBC1B\uB4E0 HTML\uB85C \uBC1B\uB4E0 \uC774 \uC0AC\uC774\uD2B8\uC5D0 \uC62C\uB9B4 \uC218 \uC788\uC5B4\uC694." },
         {
           title: "\uB2E4\uC74C \uB2E8\uACC4",
           body: "\uC544\uB798\uCABD\uC758 <b>\uB2E4\uC74C \uB2E8\uACC4</b>\uB97C \uB20C\uB7EC\uC694.",
@@ -1352,6 +1352,47 @@
       }
     ]
   };
+
+  // js/timepattern.js
+  var WEEKDAY_LABELS = ["\uC6D4", "\uD654", "\uC218", "\uBAA9", "\uAE08", "\uD1A0", "\uC77C"];
+  function timePattern(records) {
+    if (!records || !records.length) return null;
+    const hours = new Array(24).fill(0);
+    const weekdays = new Array(7).fill(0);
+    for (const r of records) {
+      const d = new Date(r.time);
+      hours[d.getHours()]++;
+      weekdays[(d.getDay() + 6) % 7]++;
+    }
+    const total = records.length;
+    const peakHour = hours.indexOf(Math.max(...hours));
+    const peakWeekday = weekdays.indexOf(Math.max(...weekdays));
+    return {
+      total,
+      hours,
+      weekdays,
+      peakHour,
+      peakHourCount: hours[peakHour],
+      peakHourPct: hours[peakHour] / total * 100,
+      peakWeekday,
+      peakWeekdayCount: weekdays[peakWeekday],
+      peakWeekdayPct: weekdays[peakWeekday] / total * 100
+    };
+  }
+  function effectiveChannels(hhi) {
+    if (!Number.isFinite(hhi) || hhi <= 0) return null;
+    return Math.max(1, Math.round(1e4 / hhi));
+  }
+  function partOfDay(h) {
+    return h < 6 ? "\uC0C8\uBCBD" : h < 12 ? "\uC624\uC804" : h < 18 ? "\uC624\uD6C4" : "\uBC24";
+  }
+  function clock12(h) {
+    return h % 12 === 0 ? 12 : h % 12;
+  }
+  function hourRangeText(h) {
+    const e = (h + 1) % 24;
+    return partOfDay(h) === partOfDay(e) ? `${partOfDay(h)} ${clock12(h)}\uC2DC~${clock12(e)}\uC2DC` : `${partOfDay(h)} ${clock12(h)}\uC2DC~${partOfDay(e)} ${clock12(e)}\uC2DC`;
+  }
 
   // js/app.js
   var state = {
@@ -1462,7 +1503,7 @@
     <div class="label-card" aria-label="\uACB0\uACFC \uC608\uC2DC \uBBF8\uB9AC\uBCF4\uAE30">
       <div class="example-tag">\uACB0\uACFC \uC608\uC2DC \xB7 \uAC00\uC0C1 \uB370\uC774\uD130</div>
       <div class="label-title">\uB0B4\uAC00 \uBCF4\uB294 \uCF58\uD150\uCE20 \uAD6C\uC131</div>
-      <div class="label-meta"><span>\uC804\uCCB4 248\uAC74 \uAE30\uC900</span><span>\uCD5C\uADFC 6\uAC1C\uC6D4</span></div>
+      <div class="label-meta"><span>\uC804\uCCB4 248\uAC74 \uAE30\uC900</span><span>\uC804\uCCB4 \uAE30\uAC04</span></div>
       <div class="label-head"><span>\uCF58\uD150\uCE20 \uC720\uD615</span><span>\uBE44\uC911</span></div>
       ${[["entertain", 34.7, true], ["knowledge", 16.5], ["music", 15.7], ["vlog", 8.5], ["unclassified", 14.1]].map(([id, pct, top]) => `
         <div class="label-row ${top ? "top" : ""}">${dot(TYPE_BY_ID[id].color)}<span class="name">${typeLabel(id)}</span><span></span><span class="pct num">${p1(pct)}%</span><span class="bar"><i style="width:${pct}%;background:${TYPE_BY_ID[id].color}"></i></span></div>`).join("")}
@@ -2055,6 +2096,7 @@
         <span class="easy-label">\uCC44\uB110 \uC9D1\uC911\uB3C4 ${HHI_LEVELS.provisional ? '<span class="pill warn" title="' + esc(HHI_LEVELS.note) + '">\uC784\uC2DC \uAE30\uC900</span>' : ""}</span>
         <span class="easy-value">${level}</span>
         <span class="small muted">\uCC44\uB110 \uC9D1\uC911\uB3C4 \uC810\uC218 <b class="num">${n0(Math.round(c.hhi))}</b>\uC810 (\uCD5C\uB300 10,000\uC810). 0\uC5D0 \uAC00\uAE4C\uC6B8\uC218\uB85D \uC5EC\uB7EC \uCC44\uB110\uC744 \uACE8\uACE0\uB8E8 \uBD24\uB2E4\uB294 \uB73B\uC774\uC5D0\uC694. \uCC44\uB110 \uC815\uBCF4\uAC00 \uC788\uB294 ${n0(c.withChannel)}\uAC74 \uAE30\uC900\uC774\uC5D0\uC694.</span>
+        ${effectiveChannels(c.hhi) ? `<span class="small">\uC27D\uAC8C \uB9D0\uD574, \uBE44\uC2B7\uD55C \uBE44\uC911\uC73C\uB85C \uB098\uB220 \uBCF4\uB294 \uCC44\uB110\uC774 \uC57D <b class="num">${n0(effectiveChannels(c.hhi))}\uAC1C</b>\uC778 \uC148\uC774\uC5D0\uC694.</span>` : ""}
       </div>
       <div class="easy-stat">
         <span class="easy-label">\uC0C1\uC704 3\uAC1C \uCC44\uB110 \uC2DC\uCCAD \uBE44\uC911</span>
@@ -2062,13 +2104,33 @@
         <span class="small muted">\uAC00\uC7A5 \uB9CE\uC774 \uBCF8 3\uAC1C \uCC44\uB110\uC774 \uCC44\uB110 \uC815\uBCF4\uAC00 \uC788\uB294 ${n0(c.withChannel)}\uAC74\uC758 ${p1(c.cr3)}%\uB97C \uCC28\uC9C0\uD574\uC694.</span>
         <span class="small muted">${c.cr3Channels.map((x) => esc(x.name)).join(", ") || "\uCC44\uB110 \uC815\uBCF4 \uC5C6\uC74C"}</span>
       </div>
-      <div class="easy-stat">
-        <span class="easy-label">\uC544\uC9C1 \uBD84\uB958\uD558\uC9C0 \uBABB\uD55C \uAE30\uB85D</span>
-        <span class="easy-value"><b class="num">${p1(t.unclassifiedPct)}%</b></span>
-        <span class="small muted">\uC804\uCCB4 ${n0(r.total)}\uAC74 \uAE30\uC900\uC774\uC5D0\uC694. \uCC44\uB110 DB\uC5D0 \uC544\uC9C1 \uC5C6\uB294 \uCC44\uB110\uC774\uB77C \uBD84\uC57C\uB97C \uC815\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694.</span>
-      </div>
     </div>
     <p class="small muted">\uC774 \uC22B\uC790\uB294 \uBA87\uBA87 \uCC44\uB110\uC5D0 \uC5BC\uB9C8\uB098 \uBAB0\uB824 \uC788\uB294\uC9C0\uB9CC \uBCF4\uC5EC\uC918\uC694. \uACC4\uC0B0 \uBC29\uBC95(\uCC44\uB110 \uC9D1\uC911\uB3C4 \uC810\uC218\xB7\uC0C1\uC704 3\uAC1C \uCC44\uB110 \uC2DC\uCCAD \uBE44\uC911)\uC740 <a href="#detail">\uC0C1\uC138 \uBD84\uC11D</a>\uC5D0\uC11C \uBCFC \uC218 \uC788\uC5B4\uC694.</p>
+  </section>`;
+  }
+  function timeCard(tp) {
+    if (!tp) return "";
+    const bars = (arr, labelOf, showLabel, peak) => {
+      const max = Math.max(...arr, 1);
+      return arr.map((v, i) => `<div class="tp-col${i === peak ? " peak" : ""}" title="${esc(labelOf(i))} \xB7 ${n0(v)}\uAC74"><span class="tp-bar" style="height:${Math.max(2, Math.round(v / max * 100))}%"></span><span class="tp-lab">${showLabel(i) ? labelOf(i) : ""}</span></div>`).join("");
+    };
+    return `
+  <section class="card stack">
+    <h2>\uC5B8\uC81C \uB9CE\uC774 \uBCF4\uB098\uC694?</h2>
+    <p class="sub">\uAC19\uC740 \uC2DC\uCCAD\uAE30\uB85D ${n0(tp.total)}\uAC74\uC744 \uC2DC\uAC04\uB300\uC640 \uC694\uC77C\uB85C \uB098\uB220 \uBD24\uC5B4\uC694.</p>
+    <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:2px">
+      <li>\uAC00\uC7A5 \uB9CE\uC774 \uBCF8 \uC2DC\uAC04\uB300\uB294 <b>${hourRangeText(tp.peakHour)}</b>\uC608\uC694. <span class="num">${n0(tp.peakHourCount)}\uAC74 \xB7 ${p1(tp.peakHourPct)}%</span></li>
+      <li>\uC694\uC77C\uB85C\uB294 <b>${WEEKDAY_LABELS[tp.peakWeekday]}\uC694\uC77C</b>\uC5D0 \uAC00\uC7A5 \uB9CE\uC774 \uBD24\uC5B4\uC694. <span class="num">${n0(tp.peakWeekdayCount)}\uAC74 \xB7 ${p1(tp.peakWeekdayPct)}%</span></li>
+    </ul>
+    <div class="stack" style="gap:6px">
+      <span class="small muted" style="font-weight:700">\uC2DC\uAC04\uB300\uBCC4</span>
+      <div class="tp-chart tp-hours" role="img" aria-label="\uC2DC\uAC04\uB300\uBCC4 \uC2DC\uCCAD\uAE30\uB85D \uAC74\uC218 \uADF8\uB798\uD504. \uAC00\uC7A5 \uB9CE\uC740 \uC2DC\uAC04\uB300\uB294 ${esc(hourRangeText(tp.peakHour))}\uC608\uC694.">${bars(tp.hours, (i) => `${i}\uC2DC`, (i) => i % 6 === 0, tp.peakHour)}</div>
+    </div>
+    <div class="stack" style="gap:6px">
+      <span class="small muted" style="font-weight:700">\uC694\uC77C\uBCC4</span>
+      <div class="tp-chart tp-days" role="img" aria-label="\uC694\uC77C\uBCC4 \uC2DC\uCCAD\uAE30\uB85D \uAC74\uC218 \uADF8\uB798\uD504. \uAC00\uC7A5 \uB9CE\uC740 \uC694\uC77C\uC740 ${WEEKDAY_LABELS[tp.peakWeekday]}\uC694\uC77C\uC774\uC5D0\uC694.">${bars(tp.weekdays, (i) => WEEKDAY_LABELS[i], () => true, tp.peakWeekday)}</div>
+    </div>
+    <p class="small muted">\uC2DC\uAC01\uC740 \uC9C0\uAE08 \uC4F0\uB294 \uAE30\uAE30\uC758 \uC2DC\uAC04\uB300 \uAE30\uC900\uC774\uC5D0\uC694. \uBA87 \uBD84 \uBD24\uB294\uC9C0\uAC00 \uC544\uB2C8\uB77C, \uC2DC\uCCAD\uAE30\uB85D\uC774 \uB0A8\uC740 \uC2DC\uAC01\uC744 \uAC74\uC218\uB85C \uC13C \uAC70\uC608\uC694.</p>
   </section>`;
   }
   function shareCardData(r, sorted, pred) {
@@ -2208,6 +2270,8 @@
       <div class="btn-row"><button class="btn small" id="reanalyze" type="button">\uC774 \uAE30\uAC04\uC73C\uB85C \uB2E4\uC2DC \uBD84\uC11D</button></div>
     </div>
   </section>
+
+  ${timeCard(timePattern(filterByPeriod(state.upload.prepared.records, r.period)))}
 
   <section class="card stack">
     <h2>\uC774 \uACB0\uACFC\uB97C \uC77D\uB294 \uBC29\uBC95</h2>

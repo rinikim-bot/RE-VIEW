@@ -13,6 +13,7 @@ import { parseTakeoutZip } from './zip.js';
 import { makeShareCard, downloadBlob } from './sharecard.js';
 import { CHARACTER_DATA } from './characters-data.js';
 import { GUIDE } from './guide-data.js';
+import { timePattern, effectiveChannels, hourRangeText, WEEKDAY_LABELS } from './timepattern.js';
 
 // ---------- 상태 ----------
 const state = {
@@ -117,7 +118,7 @@ function viewHome() {
     <div class="label-card" aria-label="결과 예시 미리보기">
       <div class="example-tag">결과 예시 · 가상 데이터</div>
       <div class="label-title">내가 보는 콘텐츠 구성</div>
-      <div class="label-meta"><span>전체 248건 기준</span><span>최근 6개월</span></div>
+      <div class="label-meta"><span>전체 248건 기준</span><span>전체 기간</span></div>
       <div class="label-head"><span>콘텐츠 유형</span><span>비중</span></div>
       ${[['entertain', 34.7, true], ['knowledge', 16.5], ['music', 15.7], ['vlog', 8.5], ['unclassified', 14.1]].map(([id, pct, top]) => `
         <div class="label-row ${top ? 'top' : ''}">${dot(TYPE_BY_ID[id].color)}<span class="name">${typeLabel(id)}</span><span></span><span class="pct num">${p1(pct)}%</span><span class="bar"><i style="width:${pct}%;background:${TYPE_BY_ID[id].color}"></i></span></div>`).join('')}
@@ -662,6 +663,7 @@ function easyConcentrationCard(c, t, r) {
         <span class="easy-label">채널 집중도 ${HHI_LEVELS.provisional ? '<span class="pill warn" title="' + esc(HHI_LEVELS.note) + '">임시 기준</span>' : ''}</span>
         <span class="easy-value">${level}</span>
         <span class="small muted">채널 집중도 점수 <b class="num">${n0(Math.round(c.hhi))}</b>점 (최대 10,000점). 0에 가까울수록 여러 채널을 골고루 봤다는 뜻이에요. 채널 정보가 있는 ${n0(c.withChannel)}건 기준이에요.</span>
+        ${effectiveChannels(c.hhi) ? `<span class="small">쉽게 말해, 비슷한 비중으로 나눠 보는 채널이 약 <b class="num">${n0(effectiveChannels(c.hhi))}개</b>인 셈이에요.</span>` : ''}
       </div>
       <div class="easy-stat">
         <span class="easy-label">상위 3개 채널 시청 비중</span>
@@ -669,13 +671,35 @@ function easyConcentrationCard(c, t, r) {
         <span class="small muted">가장 많이 본 3개 채널이 채널 정보가 있는 ${n0(c.withChannel)}건의 ${p1(c.cr3)}%를 차지해요.</span>
         <span class="small muted">${c.cr3Channels.map((x) => esc(x.name)).join(', ') || '채널 정보 없음'}</span>
       </div>
-      <div class="easy-stat">
-        <span class="easy-label">아직 분류하지 못한 기록</span>
-        <span class="easy-value"><b class="num">${p1(t.unclassifiedPct)}%</b></span>
-        <span class="small muted">전체 ${n0(r.total)}건 기준이에요. 채널 DB에 아직 없는 채널이라 분야를 정하지 못했어요.</span>
-      </div>
     </div>
     <p class="small muted">이 숫자는 몇몇 채널에 얼마나 몰려 있는지만 보여줘요. 계산 방법(채널 집중도 점수·상위 3개 채널 시청 비중)은 <a href="#detail">상세 분석</a>에서 볼 수 있어요.</p>
+  </section>`;
+}
+
+// 결과 화면: 언제 많이 보나요? (시간대·요일별 시청기록 건수)
+function timeCard(tp) {
+  if (!tp) return '';
+  const bars = (arr, labelOf, showLabel, peak) => {
+    const max = Math.max(...arr, 1);
+    return arr.map((v, i) => `<div class="tp-col${i === peak ? ' peak' : ''}" title="${esc(labelOf(i))} · ${n0(v)}건"><span class="tp-bar" style="height:${Math.max(2, Math.round((v / max) * 100))}%"></span><span class="tp-lab">${showLabel(i) ? labelOf(i) : ''}</span></div>`).join('');
+  };
+  return `
+  <section class="card stack">
+    <h2>언제 많이 보나요?</h2>
+    <p class="sub">같은 시청기록 ${n0(tp.total)}건을 시간대와 요일로 나눠 봤어요.</p>
+    <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:2px">
+      <li>가장 많이 본 시간대는 <b>${hourRangeText(tp.peakHour)}</b>예요. <span class="num">${n0(tp.peakHourCount)}건 · ${p1(tp.peakHourPct)}%</span></li>
+      <li>요일로는 <b>${WEEKDAY_LABELS[tp.peakWeekday]}요일</b>에 가장 많이 봤어요. <span class="num">${n0(tp.peakWeekdayCount)}건 · ${p1(tp.peakWeekdayPct)}%</span></li>
+    </ul>
+    <div class="stack" style="gap:6px">
+      <span class="small muted" style="font-weight:700">시간대별</span>
+      <div class="tp-chart tp-hours" role="img" aria-label="시간대별 시청기록 건수 그래프. 가장 많은 시간대는 ${esc(hourRangeText(tp.peakHour))}예요.">${bars(tp.hours, (i) => `${i}시`, (i) => i % 6 === 0, tp.peakHour)}</div>
+    </div>
+    <div class="stack" style="gap:6px">
+      <span class="small muted" style="font-weight:700">요일별</span>
+      <div class="tp-chart tp-days" role="img" aria-label="요일별 시청기록 건수 그래프. 가장 많은 요일은 ${WEEKDAY_LABELS[tp.peakWeekday]}요일이에요.">${bars(tp.weekdays, (i) => WEEKDAY_LABELS[i], () => true, tp.peakWeekday)}</div>
+    </div>
+    <p class="small muted">시각은 지금 쓰는 기기의 시간대 기준이에요. 몇 분 봤는지가 아니라, 시청기록이 남은 시각을 건수로 센 거예요.</p>
   </section>`;
 }
 
@@ -817,6 +841,8 @@ function viewResult() {
       <div class="btn-row"><button class="btn small" id="reanalyze" type="button">이 기간으로 다시 분석</button></div>
     </div>
   </section>
+
+  ${timeCard(timePattern(filterByPeriod(state.upload.prepared.records, r.period)))}
 
   <section class="card stack">
     <h2>이 결과를 읽는 방법</h2>
