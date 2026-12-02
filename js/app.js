@@ -6,7 +6,7 @@ const HOME_TYPE_ORDER = ['entertain', 'vlog', 'sports', 'knowledge', 'music', 'g
 import { detectAndParse, ParseError } from './parser.js';
 import {
   buildChannelIndex, prepareRecords, dataRange, resolvePeriod, filterByPeriod, analyze,
-  comparePrediction, toHistoryEntry, compareEntries, hasEnoughSample, buildHeadline,
+  comparePrediction, toHistoryEntry, compareEntries, hasEnoughSample, buildHeadline, hasBatchim,
 } from './analyzer.js';
 import { storage } from './storage.js';
 import { makeSampleRecords, SAMPLE_PREDICTION } from './sample.js';
@@ -725,11 +725,29 @@ function shareCardData(r, sorted, pred) {
   const rows = [...cls.slice(0, unc ? 4 : 5), ...(unc ? [unc] : [])]
     .map((x, i) => ({ label: x.label, color: x.color, pct: x.pct, pctText: p1(x.pct), countText: n0(x.count), top: i === 0 && x.id !== UNCLASSIFIED.id }));
   const cmp = r.comparison;
-  let predictionText = '예상 없이 분석했어요';
-  if (cmp.status === 'match') predictionText = `예상 적중! 기록의 1위도 ${TYPE_BY_ID[cmp.primary.id].persona}!`;
-  else if (cmp.status === 'mismatch') predictionText = `내가 예상한 건 ${TYPE_BY_ID[cmp.primary.id].persona}, 기록이 가리킨 건 ${TYPE_BY_ID[cmp.actual.id].persona}!`;
-  else if (cmp.status === 'no-actual') predictionText = '분류된 기록이 없어 비교하지 못했어요';
-  const levelText = c.level ? (EASY_LEVEL[c.level.tone] || c.level.label) : '계산할 수 없어요';
+  const I = (w) => (hasBatchim(w) ? '이' : '가');
+  const EUL = (w) => (hasBatchim(w) ? '을' : '를');
+  let vsChips = []; let vsLines = ['예상 없이 분석했어요'];
+  if (cmp.status === 'match') {
+    const lb = cmp.actual.label;
+    vsChips = [`예상 1위 ${lb}`, `실제 1위 ${lb}`];
+    vsLines = [`${lb}${EUL(lb)} 가장 많이 볼 줄 알았고,`, '실제로도 정확히 맞혔어요!'];
+  } else if (cmp.status === 'mismatch') {
+    const pl = cmp.primary.label; const al = cmp.actual.label;
+    vsChips = [`예상 1위 ${pl}`, `실제 1위 ${al}`];
+    vsLines = [`${pl}${EUL(pl)} 가장 많이 볼 줄 알았지만,`, `실제로는 ${al}${I(al)} 가장 많이 시청했어요.`];
+  } else if (cmp.status === 'no-actual') {
+    vsLines = ['분류된 기록이 없어 비교하지 못했어요'];
+  }
+  const lvl = c.level ? c.level.tone : null;
+  const levelChips = c.level ? [`상위 3개 채널 ${p1(c.cr3)}%`, `집중도 ${n0(Math.round(c.hhi))}점`] : [];
+  const LEVEL_LINE = {
+    low: '상위 3개 채널의 시청 비중이 낮아, 전체 시청이 특정 채널에 크게 집중되지는 않았어요.',
+    mid: '몇몇 채널을 자주 보는 편이에요. 상위 3개 채널이 꽤 큰 비중을 차지해요.',
+    high: '일부 채널에 시청이 많이 몰려 있어요. 상위 3개 채널의 비중이 높아요.',
+    veryhigh: '거의 몇 개 채널만 보고 있어요. 상위 3개 채널에 시청이 크게 몰려 있어요.',
+  };
+  const levelLines = [lvl ? (LEVEL_LINE[lvl] || EASY_LEVEL[lvl]) : '채널 정보가 없어 집중도를 계산하지 못했어요'];
   return {
     persona: rep ? rep.persona : UNCLASSIFIED.persona,
     color: rep ? TYPE_BY_ID[rep.id].color : '#7c8594',
@@ -739,8 +757,7 @@ function shareCardData(r, sorted, pred) {
     rows,
     totalText: n0(r.total),
     periodText: `${ymd(r.period.start)} ~ ${ymd(r.period.end)}`,
-    predictionText,
-    levelText,
+    vsChips, vsLines, levelChips, levelLines,
     isSample: !!(state.upload && state.upload.isSample),
   };
 }
